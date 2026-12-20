@@ -614,3 +614,28 @@ body {
       linear-gradient(0deg, rgba(231,242,255,.25), transparent 38%);
   }
 }
+
+
+/* Keep the decorative 3D canvas strictly behind all interactive page UI. */
+.asme-scroll-scene {
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+.asme-scroll-scene canvas {
+  pointer-events: none !important;
+}
+.asme-scroll-story > div.relative.z-10 {
+  position: relative;
+  z-index: 10;
+}
+.asme-scroll-story > div.relative.z-10 > * {
+  position: relative;
+}
+.asme-scroll-story a,
+.asme-scroll-story button,
+.asme-scroll-story input,
+.asme-scroll-story select,
+.asme-scroll-story textarea {
+  position: relative;
+  z-index: 1;
+}
