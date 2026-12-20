@@ -1,14 +1,20 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 const TEXT_SELECTOR = "h1, h2, h3, h4, p, blockquote, figcaption, li, a, button, label, small, dt, dd, th, td, span, strong, em, b, i, code, .asme-chat-message, .asme-chat-text";
 
 export function TextRevealProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Keep reveal/typewriter effects on public chapter pages only.
+    // Auth and dashboard screens should render their text normally.
+    const privateRoute = /(?:^|\/)(?:login|signup|sign-up|register|dashboard)(?:\/|$)/i.test(pathname);
     const root = rootRef.current;
+    if (privateRoute) return;
     if (!root) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion || !("IntersectionObserver" in window)) return;
@@ -52,7 +58,7 @@ export function TextRevealProvider({ children }: { children: React.ReactNode }) 
       mutationObserver.disconnect();
       observer.disconnect();
     };
-  }, []);
+  }, [pathname]);
 
   return <div ref={rootRef} className="asme-text-motion-root">{children}</div>;
 }
