@@ -13,7 +13,7 @@ export function TypewriterText({ text, className, delay = 220, speed = 34 }: Typ
   const [shown, setShown] = useState("");
 
   useEffect(() => {
-    let interval: ReturnType<typeof setInterval> | undefined;
+    let interval: number | undefined;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShown(text);
       return;
