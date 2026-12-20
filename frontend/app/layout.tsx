@@ -84,10 +84,12 @@ export default function RootLayout({
             <SmoothScrollProvider>
               <ScrollProgress />
               <CursorGlow />
-              <Navbar />
-              <main className="flex-1"><TextRevealProvider>{children}</TextRevealProvider></main>
-              <Footer />
-              <FAQChatbot />
+              <TextRevealProvider>
+                <Navbar />
+                <main className="flex-1">{children}</main>
+                <Footer />
+                <FAQChatbot />
+              </TextRevealProvider>
             </SmoothScrollProvider>
           </AuthProvider>
         </ThemeProvider>
