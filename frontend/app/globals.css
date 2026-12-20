@@ -639,3 +639,49 @@ body {
   position: relative;
   z-index: 1;
 }
+
+/* Let the persistent 3D scene show through the right side of the hero. */
+.asme-hero {
+  background: transparent !important;
+}
+.asme-hero-glow {
+  background:
+    radial-gradient(ellipse at 78% 46%, rgba(0,145,255,.18), transparent 38%),
+    radial-gradient(ellipse at 60% 76%, rgba(0,90,210,.12), transparent 40%),
+    linear-gradient(90deg, #030b1b 0%, rgba(3,11,27,.96) 34%, rgba(3,11,27,.72) 49%, rgba(3,11,27,.12) 76%, rgba(3,11,27,0) 100%) !important;
+}
+.asme-hero-vignette {
+  background:
+    linear-gradient(90deg, rgba(3,9,23,.32) 0%, rgba(3,9,23,.18) 38%, rgba(3,9,23,0) 72%),
+    linear-gradient(0deg, rgba(3,9,23,.22) 0%, transparent 22%, transparent 82%, rgba(3,9,23,.16) 100%) !important;
+}
+.asme-scroll-scene {
+  opacity: .76 !important;
+  mix-blend-mode: screen;
+  z-index: 0 !important;
+}
+.asme-scroll-scene canvas {
+  transform: translateX(13vw) scale(1.16);
+}
+@media (max-width: 767px) {
+  .asme-hero-glow {
+    background:
+      radial-gradient(ellipse at 78% 42%, rgba(0,145,255,.16), transparent 42%),
+      linear-gradient(90deg, rgba(3,11,27,.92), rgba(3,11,27,.48) 70%, rgba(3,11,27,.16)) !important;
+  }
+  .asme-hero-vignette {
+    background: linear-gradient(0deg, rgba(3,9,23,.22), transparent 42%) !important;
+  }
+  .asme-scroll-scene { opacity: .48 !important; }
+}
+.light .asme-hero {
+  background: transparent !important;
+}
+.light .asme-hero-glow {
+  background:
+    radial-gradient(ellipse at 78% 46%, rgba(0,145,255,.16), transparent 40%),
+    linear-gradient(90deg, rgba(243,249,255,.96) 0%, rgba(243,249,255,.88) 35%, rgba(243,249,255,.58) 52%, rgba(243,249,255,.08) 78%, transparent 100%) !important;
+}
+.light .asme-hero-vignette {
+  background: linear-gradient(90deg, rgba(243,249,255,.18), rgba(243,249,255,0) 72%) !important;
+}
