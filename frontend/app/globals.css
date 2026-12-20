@@ -336,3 +336,143 @@ body {
       linear-gradient(0deg, #f8fbff 0%, transparent 35%, rgba(248, 251, 255, 0.2) 100%);
   }
 }
+
+
+/* Refined industrial / turbine-inspired visual system */
+:root {
+  --asme-cyan: #25b6a7;
+  --asme-blue: #087f86;
+  --asme-gradient: linear-gradient(120deg, #159b91 0%, #48c8b5 52%, #168d91 100%);
+}
+.light {
+  --asme-cyan: #168f85;
+  --asme-blue: #087f86;
+  --asme-gradient: linear-gradient(120deg, #087f86 0%, #25a99d 55%, #087f86 100%);
+}
+.gradient-text {
+  background-image: linear-gradient(115deg, #24aa9e 0%, #54d0bd 55%, #168f91 100%);
+}
+.asme-hero {
+  min-height: max(760px, 100svh);
+  background: #0b0e12;
+}
+.asme-hero-grid {
+  opacity: .14;
+  background-image:
+    linear-gradient(rgba(117, 183, 181, .12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(117, 183, 181, .12) 1px, transparent 1px);
+  background-size: 76px 76px;
+  mask-image: linear-gradient(90deg, transparent, #000 24%, #000 82%, transparent);
+}
+.asme-hero-glow {
+  background:
+    radial-gradient(ellipse at 78% 46%, rgba(17, 174, 159, .24), transparent 34%),
+    radial-gradient(ellipse at 60% 76%, rgba(8, 105, 119, .2), transparent 38%),
+    linear-gradient(110deg, #0b0e12 0%, rgba(11,14,18,.92) 40%, rgba(11,14,18,.15) 100%);
+}
+.asme-hero-vignette {
+  background:
+    linear-gradient(90deg, rgba(9, 12, 16, .96) 0%, rgba(9, 12, 16, .82) 40%, rgba(9, 12, 16, .2) 100%),
+    linear-gradient(0deg, #0b0e12 0%, transparent 20%, transparent 82%, rgba(9,12,16,.55) 100%);
+}
+.asme-hero-content { padding-left: max(1.5rem, calc((100vw - 1280px) / 2)); }
+.asme-hero-title { text-wrap: balance; text-shadow: 0 12px 55px rgba(0,0,0,.35); }
+.asme-hero-eyebrow { color: #53c9b8; }
+.asme-eyebrow-mark {
+  display: grid; width: 30px; height: 30px; place-items: center;
+  border: 1px solid rgba(61, 195, 177, .38); border-radius: 50%;
+  background: rgba(25, 166, 151, .12); box-shadow: 0 0 28px rgba(25,166,151,.16);
+}
+.asme-hero-orbit {
+  position: absolute; pointer-events: none; border: 1px solid rgba(72, 202, 186, .18);
+  border-radius: 50%; transform: rotate(-24deg); filter: drop-shadow(0 0 22px rgba(24,174,160,.14));
+}
+.asme-hero-orbit-one { width: min(58vw, 820px); aspect-ratio: 1; right: -8%; top: 12%; }
+.asme-hero-orbit-two { width: min(43vw, 620px); aspect-ratio: 1; right: 1%; top: 22%; border-color: rgba(180,205,208,.12); }
+.asme-hero-orbit-one::before, .asme-hero-orbit-two::before {
+  content: ""; position: absolute; inset: 9%; border: 1px solid rgba(58,193,179,.14); border-radius: 50%;
+}
+.asme-primary-action { box-shadow: 0 10px 35px rgba(17,160,148,.22); }
+.asme-secondary-action { border-color: rgba(95,193,184,.34) !important; background: rgba(255,255,255,.035) !important; }
+.asme-hero-metrics { border-top: 1px solid rgba(255,255,255,.12); width: fit-content; padding-top: 22px; }
+.asme-scroll-cue { color: rgba(204,220,222,.62); }
+.asme-scroll-scene { opacity: .5 !important; mix-blend-mode: screen; }
+.asme-scroll-scene canvas { filter: saturate(.82) contrast(1.08); }
+.asme-scroll-story > div.relative.z-\\[2\\] > section:not(.asme-hero) {
+  position: relative;
+  isolation: isolate;
+}
+.asme-scroll-story > div.relative.z-\\[2\\] > section:not(.asme-hero)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(11,14,18,.94), rgba(11,14,18,.84));
+}
+.asme-scroll-story .glass,
+.asme-scroll-story .bg-card\\/50 {
+  border-color: rgba(143,177,180,.15);
+  background: rgba(17,24,28,.66);
+  box-shadow: 0 18px 55px rgba(0,0,0,.12);
+  backdrop-filter: blur(18px);
+}
+.asme-scroll-story article,
+.asme-scroll-story .group.rounded-2xl {
+  transition: border-color .45s ease, transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease;
+}
+.asme-scroll-story article:hover,
+.asme-scroll-story .group.rounded-2xl:hover {
+  transform: translateY(-6px);
+  border-color: rgba(50,190,174,.42);
+  box-shadow: 0 24px 70px rgba(0,0,0,.22), 0 0 35px rgba(18,155,145,.08);
+}
+.asme-scroll-story .section-padding { padding-top: clamp(5rem, 9vw, 8.5rem); padding-bottom: clamp(5rem, 9vw, 8.5rem); }
+.asme-scroll-story h2 { letter-spacing: -.045em; }
+.asme-scroll-story .blueprint-grid,
+.asme-scroll-story .blueprint-grid-dense { opacity: .12; }
+.light .asme-hero {
+  color: #102127;
+  background: #eaf2f1;
+}
+.light .asme-hero-glow {
+  background:
+    radial-gradient(ellipse at 78% 46%, rgba(25,174,158,.2), transparent 35%),
+    radial-gradient(ellipse at 60% 76%, rgba(8,105,119,.09), transparent 38%),
+    linear-gradient(110deg, #f4f8f7 0%, rgba(239,247,246,.94) 44%, rgba(230,242,240,.3) 100%);
+}
+.light .asme-hero-vignette {
+  background:
+    linear-gradient(90deg, rgba(244,248,247,.96) 0%, rgba(244,248,247,.86) 40%, rgba(244,248,247,.18) 100%),
+    linear-gradient(0deg, #eaf2f1 0%, transparent 22%, transparent 82%, rgba(244,248,247,.5) 100%);
+}
+.light .asme-hero-title { text-shadow: 0 8px 34px rgba(15,40,44,.08); }
+.light .asme-hero p.text-slate-300 { color: #40565b; }
+.light .asme-hero p.text-white { color: #122b30; }
+.light .asme-hero .text-white { color: #122b30; }
+.light .asme-hero .text-slate-400 { color: #62777a; }
+.light .asme-hero-metrics { border-color: rgba(19,67,68,.16); }
+.light .asme-hero-metrics .text-white { color: #17363a; }
+.light .asme-scroll-scene { opacity: .16 !important; mix-blend-mode: multiply; }
+.light .asme-scroll-story > div.relative.z-\\[2\\] > section:not(.asme-hero)::before {
+  background: linear-gradient(180deg, rgba(245,249,248,.92), rgba(235,243,242,.88));
+}
+.light .asme-scroll-story .glass,
+.light .asme-scroll-story .bg-card\\/50 {
+  background: rgba(255,255,255,.76);
+  border-color: rgba(15,55,58,.1);
+  box-shadow: 0 18px 50px rgba(26,62,64,.06);
+}
+.light .asme-scroll-story .text-white { color: #122b30; }
+.light .asme-scroll-story .border-white\\/10 { border-color: rgba(15,55,58,.12); }
+.light .asme-scroll-story .bg-white\\/5 { background: rgba(15,55,58,.035); }
+@media (max-width: 767px) {
+  .asme-hero { min-height: 790px; }
+  .asme-hero-content { padding-top: 9rem; padding-bottom: 8rem; }
+  .asme-hero-orbit-one { width: 100vw; right: -45%; top: 15%; opacity: .6; }
+  .asme-hero-orbit-two { width: 78vw; right: -28%; top: 24%; opacity: .5; }
+  .asme-hero-metrics { gap: 1.25rem; }
+  .asme-hero-metrics p:first-child { font-size: 1.35rem; }
+  .asme-scroll-scene { opacity: .22 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .asme-hero-orbit { display: none; }
+  .asme-scroll-story article:hover,
+  .asme-scroll-story .group.rounded-2xl:hover { transform: none; }
+}
