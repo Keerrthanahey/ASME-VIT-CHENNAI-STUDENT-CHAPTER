@@ -68,7 +68,7 @@ export async function POST(request: Request) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: process.env.GROQ_MODEL || "llama-3.3-70b-versatile",
+        model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
         temperature: 0.35,
         max_tokens: 700,
         messages: [{ role: "system", content: systemPrompt }, ...messages],
