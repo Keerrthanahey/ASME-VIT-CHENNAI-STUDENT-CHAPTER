@@ -22,7 +22,9 @@ export function TextRevealProvider({ children }: { children: React.ReactNode }) 
     }, { threshold: 0.12, rootMargin: "0px 0px -28px 0px" });
 
     const observeText = (scope: ParentNode) => {
-      scope.querySelectorAll<HTMLElement>(TEXT_SELECTOR).forEach((element) => {
+      const candidates = Array.from(scope.querySelectorAll<HTMLElement>(TEXT_SELECTOR));
+      if (scope instanceof HTMLElement && scope.matches(TEXT_SELECTOR)) candidates.unshift(scope);
+      candidates.forEach((element) => {
         if (element.closest("[data-no-text-reveal]") || element.classList.contains("asme-text-reveal")) return;
         if (!element.textContent?.trim()) return;
         element.classList.add("asme-text-reveal");
