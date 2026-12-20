@@ -37,7 +37,7 @@ export function TypewriterText({ text, className, delay = 220, speed = 34 }: Typ
     <span className={className}>
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">{shown}</span>
-      <span aria-hidden="true" className="typewriter-cursor" />
+      {shown.length < text.length && <span aria-hidden="true" className="typewriter-cursor" />}
     </span>
   );
 }
