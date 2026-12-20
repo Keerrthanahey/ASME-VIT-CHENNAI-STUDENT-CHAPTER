@@ -713,3 +713,30 @@ body {
     animation: none;
   }
 }
+
+
+/* Consistent typewriter caret across page hero headings. */
+.typewriter-cursor {
+  display: inline-block;
+  width: 0.065em;
+  height: 0.88em;
+  margin-left: 0.1em;
+  vertical-align: -0.04em;
+  border-radius: 2px;
+  background: #22c7f5;
+  box-shadow: 0 0 14px rgba(34, 199, 245, .65);
+  animation: typewriter-blink 850ms steps(2, start) infinite;
+}
+@keyframes typewriter-blink {
+  to { visibility: hidden; }
+}
+.hero-typewriter-copy {
+  background: linear-gradient(115deg, #1689e8 0%, #f8fafc 38%, #f8fafc 66%, #18b9e8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-cursor { animation: none; opacity: 0; }
+}
