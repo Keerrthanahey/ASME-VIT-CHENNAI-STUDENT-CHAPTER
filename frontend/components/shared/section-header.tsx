@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Tilt from "react-parallax-tilt";
+import { TypewriterText } from "@/components/effects/typewriter-text";
 
 interface TiltCardProps {
   children: React.ReactNode;
@@ -101,7 +102,7 @@ export function PageHero({ title, subtitle, badge }: PageHeroProps) {
             </span>
           )}
           <h1 className="font-display text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-            {title}
+            <TypewriterText text={title} speed={32} />
           </h1>
           {subtitle && (
             <p className="mt-4 text-lg text-muted-foreground md:text-xl">
