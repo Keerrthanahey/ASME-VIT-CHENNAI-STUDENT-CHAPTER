@@ -286,3 +286,53 @@ body {
     display: none;
   }
 }
+
+
+/* Light-theme refinements for the cinematic landing experience */
+.light .asme-hero {
+  color: #0f172a;
+  background:
+    radial-gradient(ellipse at 78% 48%, rgba(0, 157, 207, 0.16), transparent 40%),
+    radial-gradient(ellipse at 15% 80%, rgba(0, 73, 130, 0.08), transparent 44%),
+    linear-gradient(135deg, #f8fbff 0%, #eef5fb 55%, #f8fafc 100%);
+}
+.light .asme-hero-vignette {
+  background:
+    linear-gradient(90deg, rgba(248, 251, 255, 0.96) 0%, rgba(248, 251, 255, 0.82) 42%, rgba(248, 251, 255, 0.12) 100%),
+    linear-gradient(0deg, #f8fbff 0%, transparent 22%, transparent 82%, rgba(248, 251, 255, 0.42) 100%);
+}
+.light .asme-hero h1 {
+  text-shadow: 0 8px 36px rgba(15, 23, 42, 0.08);
+}
+.light .asme-hero p.text-slate-300 {
+  color: #334155;
+}
+.light .asme-hero p.text-white {
+  color: #0f172a;
+}
+.light .asme-hero .text-slate-400 {
+  color: #64748b;
+}
+.light .asme-hero .border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.14);
+}
+.light .asme-hero .bg-white\/5 {
+  background: rgba(255, 255, 255, 0.72);
+}
+.light .asme-hero .bg-slate-950\/50 {
+  background: rgba(255, 255, 255, 0.78);
+}
+.light .asme-hero .text-white\/80 {
+  color: #334155;
+}
+.light .asme-scroll-scene {
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+}
+@media (max-width: 1023px) {
+  .light .asme-hero-vignette {
+    background:
+      linear-gradient(90deg, rgba(248, 251, 255, 0.94), rgba(248, 251, 255, 0.72)),
+      linear-gradient(0deg, #f8fbff 0%, transparent 35%, rgba(248, 251, 255, 0.2) 100%);
+  }
+}
