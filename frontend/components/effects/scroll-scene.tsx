@@ -53,12 +53,12 @@ function ScrollDrivenAssembly() {
       <group ref={turbine} position={[-1.05, 0, 0]}>
         <mesh>
           <torusGeometry args={[1.05, 0.12, 16, 64]} />
-          <meshStandardMaterial color="#a9c8d8" metalness={0.94} roughness={0.2} />
+          <meshStandardMaterial color="#6aa9df" metalness={0.94} roughness={0.2} />
         </mesh>
         {Array.from({ length: 12 }, (_, i) => (
           <mesh key={i} rotation={[0, 0, (i / 12) * Math.PI * 2]} position={[0, 0, 0.04]}>
             <boxGeometry args={[0.16, 0.92, 0.16]} />
-            <meshStandardMaterial color={i % 2 ? "#4e9db7" : "#d8e5eb"} metalness={0.9} roughness={0.22} />
+            <meshStandardMaterial color={i % 2 ? "#1678c8" : "#a8d9ff"} metalness={0.9} roughness={0.22} />
           </mesh>
         ))}
         <mesh position={[0, 0, 0.2]}>
@@ -70,12 +70,12 @@ function ScrollDrivenAssembly() {
       <group ref={gear} position={[1.05, 0, -0.2]}>
         <mesh>
           <torusGeometry args={[0.92, 0.2, 12, 48]} />
-          <meshStandardMaterial color="#7895a5" metalness={0.95} roughness={0.22} />
+          <meshStandardMaterial color="#397db8" metalness={0.95} roughness={0.22} />
         </mesh>
         {Array.from({ length: 12 }, (_, i) => (
           <mesh key={i} rotation={[0, 0, (i / 12) * Math.PI * 2]} position={[Math.cos((i / 12) * Math.PI * 2), Math.sin((i / 12) * Math.PI * 2), 0]}>
             <boxGeometry args={[0.34, 0.3, 0.22]} />
-            <meshStandardMaterial color="#d5e2e9" metalness={0.92} roughness={0.2} />
+            <meshStandardMaterial color="#9bcfff" metalness={0.92} roughness={0.2} />
           </mesh>
         ))}
         <mesh>
@@ -87,12 +87,12 @@ function ScrollDrivenAssembly() {
       <group ref={orbit} position={[0, 0, -0.5]}>
         <mesh>
           <icosahedronGeometry args={[0.75, 1]} />
-          <meshPhysicalMaterial color="#9db8c8" metalness={0.82} roughness={0.18} wireframe />
+          <meshPhysicalMaterial color="#6ba9df" metalness={0.82} roughness={0.18} wireframe />
         </mesh>
         {[0, 1, 2].map((i) => (
           <mesh key={i} rotation={[i * 0.9, i * 0.7, i * 0.45]}>
             <torusGeometry args={[1.35 + i * 0.16, 0.012, 8, 96]} />
-            <meshBasicMaterial color={i === 1 ? "#00d4ff" : "#4e8aa5"} transparent opacity={0.7} />
+            <meshBasicMaterial color={i === 1 ? "#00bfff" : "#176fbd"} transparent opacity={0.7} />
           </mesh>
         ))}
         <mesh>
