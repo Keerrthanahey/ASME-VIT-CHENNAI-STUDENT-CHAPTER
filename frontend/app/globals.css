@@ -484,3 +484,133 @@ body {
   .asme-scroll-story article:hover,
   .asme-scroll-story .group.rounded-2xl:hover { transform: none; }
 }
+
+
+/* Blue engineering visual direction + visible scroll-linked 3D backdrop */
+:root {
+  --asme-blue: #0878e8;
+  --asme-cyan: #20c8ff;
+  --asme-navy: #071a35;
+  --asme-gradient: linear-gradient(120deg, #0756bd 0%, #00bfff 52%, #0878e8 100%);
+}
+.light {
+  --asme-blue: #075fc5;
+  --asme-cyan: #087fd6;
+  --asme-navy: #eaf4ff;
+  --asme-gradient: linear-gradient(120deg, #075fc5 0%, #159fe8 52%, #0878e8 100%);
+}
+.gradient-text {
+  background-image: linear-gradient(115deg, #0878e8 0%, #20c8ff 52%, #075fc5 100%);
+}
+.asme-hero {
+  background:
+    radial-gradient(ellipse at 78% 48%, rgba(0,145,255,.2), transparent 40%),
+    radial-gradient(ellipse at 15% 80%, rgba(0,75,180,.24), transparent 44%),
+    linear-gradient(120deg, #030b1b 0%, #06172f 60%, #031020 100%);
+}
+.asme-hero-glow {
+  background:
+    radial-gradient(ellipse at 78% 46%, rgba(0,145,255,.27), transparent 36%),
+    radial-gradient(ellipse at 60% 76%, rgba(0,90,210,.2), transparent 40%),
+    linear-gradient(110deg, #030b1b 0%, rgba(3,11,27,.82) 38%, rgba(3,11,27,.08) 100%);
+}
+.asme-hero-vignette {
+  background:
+    linear-gradient(90deg, rgba(3,9,23,.88) 0%, rgba(3,9,23,.62) 40%, rgba(3,9,23,.08) 100%),
+    linear-gradient(0deg, rgba(3,9,23,.5) 0%, transparent 24%, transparent 82%, rgba(3,9,23,.24) 100%);
+}
+.asme-hero-grid {
+  background-image:
+    linear-gradient(rgba(54,151,255,.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(54,151,255,.14) 1px, transparent 1px);
+}
+.asme-hero-eyebrow { color: #50c9ff; }
+.asme-eyebrow-mark {
+  border-color: rgba(32,168,255,.48);
+  background: rgba(0,112,220,.16);
+  box-shadow: 0 0 28px rgba(0,130,255,.2);
+}
+.asme-hero-orbit { border-color: rgba(30,153,255,.3); filter: drop-shadow(0 0 22px rgba(0,130,255,.2)); }
+.asme-hero-orbit-one::before, .asme-hero-orbit-two::before { border-color: rgba(30,153,255,.22); }
+.asme-primary-action { box-shadow: 0 10px 35px rgba(0,105,220,.32); }
+.asme-secondary-action { border-color: rgba(65,165,255,.45) !important; }
+.asme-scroll-scene {
+  opacity: .92 !important;
+  mix-blend-mode: screen;
+  z-index: 1;
+}
+.asme-scroll-scene canvas {
+  filter: saturate(1.38) contrast(1.14) brightness(1.12);
+  transform: translateX(13vw) scale(1.16);
+  transform-origin: center;
+}
+.asme-scroll-story > div.relative.z-\\[2\\] > section:not(.asme-hero)::before {
+  background:
+    linear-gradient(180deg, rgba(3,12,29,.2), rgba(3,12,29,.16)),
+    radial-gradient(ellipse at 75% 48%, rgba(0,105,220,.08), transparent 60%);
+}
+.asme-scroll-story .glass,
+.asme-scroll-story .bg-card\\/50 {
+  border-color: rgba(73,157,239,.2);
+  background: rgba(5,22,48,.58);
+  box-shadow: 0 18px 55px rgba(0,25,75,.2);
+  backdrop-filter: blur(14px);
+}
+.asme-scroll-story article:hover,
+.asme-scroll-story .group.rounded-2xl:hover {
+  border-color: rgba(32,180,255,.55);
+  box-shadow: 0 24px 70px rgba(0,75,180,.2), 0 0 35px rgba(0,145,255,.13);
+}
+.asme-scroll-story .blueprint-grid,
+.asme-scroll-story .blueprint-grid-dense { opacity: .22; }
+.light .asme-hero {
+  color: #0a2344;
+  background:
+    radial-gradient(ellipse at 78% 48%, rgba(0,145,255,.18), transparent 42%),
+    radial-gradient(ellipse at 15% 80%, rgba(0,75,180,.1), transparent 44%),
+    linear-gradient(135deg, #f3f9ff 0%, #e5f1ff 58%, #f7fbff 100%);
+}
+.light .asme-hero-glow {
+  background:
+    radial-gradient(ellipse at 78% 46%, rgba(0,145,255,.2), transparent 38%),
+    linear-gradient(110deg, rgba(243,249,255,.94) 0%, rgba(231,243,255,.72) 45%, rgba(231,243,255,.06) 100%);
+}
+.light .asme-hero-vignette {
+  background:
+    linear-gradient(90deg, rgba(243,249,255,.86) 0%, rgba(243,249,255,.6) 40%, rgba(243,249,255,.04) 100%),
+    linear-gradient(0deg, rgba(231,242,255,.25), transparent 28%, transparent 80%, rgba(231,242,255,.2));
+}
+.light .asme-hero p.text-slate-300 { color: #385675; }
+.light .asme-hero p.text-white,
+.light .asme-hero-metrics .text-white { color: #092b52; }
+.light .asme-hero .text-slate-400 { color: #54708f; }
+.light .asme-scroll-scene {
+  opacity: .58 !important;
+  mix-blend-mode: multiply;
+}
+.light .asme-scroll-scene canvas {
+  filter: saturate(1.45) contrast(1.08) brightness(1.18);
+}
+.light .asme-scroll-story > div.relative.z-\\[2\\] > section:not(.asme-hero)::before {
+  background: linear-gradient(180deg, rgba(236,246,255,.36), rgba(230,242,255,.3));
+}
+.light .asme-scroll-story .glass,
+.light .asme-scroll-story .bg-card\\/50 {
+  background: rgba(240,248,255,.68);
+  border-color: rgba(20,105,190,.16);
+  box-shadow: 0 18px 50px rgba(20,75,145,.07);
+}
+.light .asme-scroll-story .border-white\\/10 { border-color: rgba(20,75,145,.15); }
+.light .asme-scroll-story .bg-white\\/5 { background: rgba(20,105,190,.045); }
+@media (max-width: 767px) {
+  .asme-scroll-scene { opacity: .62 !important; }
+  .asme-scroll-scene canvas { transform: translateX(5vw) scale(1.28); }
+  .asme-hero-vignette {
+    background: linear-gradient(90deg, rgba(3,9,23,.72), rgba(3,9,23,.34)),
+      linear-gradient(0deg, rgba(3,9,23,.42), transparent 38%);
+  }
+  .light .asme-hero-vignette {
+    background: linear-gradient(90deg, rgba(243,249,255,.78), rgba(243,249,255,.4)),
+      linear-gradient(0deg, rgba(231,242,255,.25), transparent 38%);
+  }
+}
