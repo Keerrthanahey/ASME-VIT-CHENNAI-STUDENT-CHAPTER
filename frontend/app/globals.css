@@ -396,15 +396,24 @@ body {
 .asme-secondary-action { border-color: rgba(95,193,184,.34) !important; background: rgba(255,255,255,.035) !important; }
 .asme-hero-metrics { border-top: 1px solid rgba(255,255,255,.12); width: fit-content; padding-top: 22px; }
 .asme-scroll-cue { color: rgba(204,220,222,.62); }
-.asme-scroll-scene { opacity: .5 !important; mix-blend-mode: screen; }
-.asme-scroll-scene canvas { filter: saturate(.82) contrast(1.08); transform: translateX(16vw) scale(1.08); transform-origin: center; }
+.asme-scroll-scene {
+  z-index: 1;
+  opacity: .78 !important;
+  mix-blend-mode: screen;
+  will-change: opacity;
+}
+.asme-scroll-scene canvas {
+  filter: saturate(1.18) contrast(1.12) brightness(1.08);
+  transform: translateX(13vw) scale(1.12);
+  transform-origin: center;
+}
 .asme-scroll-story > div.relative.z-\[2\] > section:not(.asme-hero) {
   position: relative;
   isolation: isolate;
 }
 .asme-scroll-story > div.relative.z-\[2\] > section:not(.asme-hero)::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(11,14,18,.94), rgba(11,14,18,.84));
+  background: linear-gradient(180deg, rgba(11,14,18,.56), rgba(11,14,18,.48));
 }
 .asme-scroll-story .glass,
 .asme-scroll-story .bg-card\/50 {
@@ -448,9 +457,9 @@ body {
 .light .asme-hero .text-slate-400 { color: #62777a; }
 .light .asme-hero-metrics { border-color: rgba(19,67,68,.16); }
 .light .asme-hero-metrics .text-white { color: #17363a; }
-.light .asme-scroll-scene { opacity: .16 !important; mix-blend-mode: multiply; }
+.light .asme-scroll-scene { opacity: .34 !important; mix-blend-mode: multiply; }
 .light .asme-scroll-story > div.relative.z-\[2\] > section:not(.asme-hero)::before {
-  background: linear-gradient(180deg, rgba(245,249,248,.92), rgba(235,243,242,.88));
+  background: linear-gradient(180deg, rgba(245,249,248,.64), rgba(235,243,242,.58));
 }
 .light .asme-scroll-story .glass,
 .light .asme-scroll-story .bg-card\/50 {
@@ -467,7 +476,8 @@ body {
   .asme-hero-orbit-two { width: 78vw; right: -28%; top: 24%; opacity: .5; }
   .asme-hero-metrics { gap: 1.25rem; }
   .asme-hero-metrics p:first-child { font-size: 1.35rem; }
-  .asme-scroll-scene { opacity: .22 !important; }
+  .asme-scroll-scene { opacity: .42 !important; }
+  .asme-scroll-scene canvas { transform: translateX(8vw) scale(1.24); }
 }
 @media (prefers-reduced-motion: reduce) {
   .asme-hero-orbit { display: none; }
