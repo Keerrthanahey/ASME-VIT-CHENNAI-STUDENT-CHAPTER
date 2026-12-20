@@ -106,7 +106,7 @@ function ScrollDrivenAssembly() {
 
 export function ScrollScene() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[1] overflow-hidden opacity-35">
+    <div aria-hidden="true" className="asme-scroll-scene pointer-events-none fixed inset-0 z-[1] overflow-hidden opacity-35">
       <Canvas
         camera={{ position: [0, 0, 7.2], fov: 42 }}
         dpr={[1, 1.25]}
