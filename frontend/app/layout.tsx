@@ -9,6 +9,7 @@ import { Footer } from "@/components/layout/footer";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { CursorGlow } from "@/components/effects/cursor-glow";
 import { FAQChatbot } from "@/components/shared/faq-chatbot";
+import { TextRevealProvider } from "@/components/effects/text-reveal-provider";
 import { SITE_CONFIG } from "@/lib/constants";
 
 const inter = Inter({
@@ -84,7 +85,7 @@ export default function RootLayout({
               <ScrollProgress />
               <CursorGlow />
               <Navbar />
-              <main className="flex-1">{children}</main>
+              <main className="flex-1"><TextRevealProvider>{children}</TextRevealProvider></main>
               <Footer />
               <FAQChatbot />
             </SmoothScrollProvider>
