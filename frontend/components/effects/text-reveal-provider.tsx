@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const TEXT_SELECTOR = "h1, h2, h3, h4, p, blockquote, figcaption, li, a, button, label, small, dt, dd, th, td, .asme-chat-message, .asme-chat-text";
+const TEXT_SELECTOR = "h1, h2, h3, h4, p, blockquote, figcaption, li, a, button, label, small, dt, dd, th, td, span, strong, em, b, i, code, .asme-chat-message, .asme-chat-text";
 
 export function TextRevealProvider({ children }: { children: React.ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -26,6 +26,7 @@ export function TextRevealProvider({ children }: { children: React.ReactNode }) 
       if (scope instanceof HTMLElement && scope.matches(TEXT_SELECTOR)) candidates.unshift(scope);
       candidates.forEach((element) => {
         if (element.closest("[data-no-text-reveal]") || element.classList.contains("asme-text-reveal")) return;
+        if (element.parentElement?.closest(TEXT_SELECTOR)) return;
         if (!element.textContent?.trim()) return;
         element.classList.add("asme-text-reveal");
         const length = element.textContent.trim().length;
