@@ -742,14 +742,16 @@ body {
 }
 
 
-/* Site-wide typewriter text with a finite blinking caret. */
+/* Site-wide typewriter text with a finite blinking caret.
+   Keep content visible even if IntersectionObserver is unavailable or delayed. */
 .asme-text-reveal {
-  opacity: 0;
-  clip-path: inset(0 100% 0 0);
+  opacity: 1;
+  clip-path: none;
   transition: opacity .18s ease;
 }
 .asme-text-reveal.asme-text-visible {
   opacity: 1;
+  clip-path: inset(0 0 0 0);
   animation: asme-type-in var(--asme-type-duration, 1.4s) steps(var(--asme-type-steps, 32), end) both;
 }
 .asme-text-reveal.asme-text-visible::after {
