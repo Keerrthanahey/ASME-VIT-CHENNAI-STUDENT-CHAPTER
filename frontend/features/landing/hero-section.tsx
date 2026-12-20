@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SITE_CONFIG } from "@/lib/constants";
+import { TypewriterText } from "@/components/effects/typewriter-text";
 
 const titleWords = ["Engineering", "Excellence", "Through", "Innovation"];
 
@@ -31,17 +32,7 @@ export function HeroSection() {
           </motion.div>
 
           <h1 className="asme-hero-title max-w-4xl font-display text-5xl font-semibold leading-[0.98] tracking-[-0.065em] sm:text-6xl md:text-7xl lg:text-[6.3rem]">
-            {titleWords.map((word, i) => (
-              <motion.span
-                key={word}
-                initial={{ opacity: 0, y: 44, filter: "blur(10px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                transition={{ duration: 0.85, delay: 0.12 + i * 0.11, ease: [0.22, 1, 0.36, 1] }}
-                className="mr-[0.19em] inline-block"
-              >
-                <span className={i === 0 || i === 3 ? "gradient-text" : "text-foreground"}>{word}</span>
-              </motion.span>
-            ))}
+            <TypewriterText text={titleWords.join(" ")} className="hero-typewriter-copy" speed={62} delay={320} />
           </h1>
 
           <motion.p
