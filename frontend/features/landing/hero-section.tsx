@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { SITE_CONFIG } from "@/lib/constants";
 import { ParticleCanvas } from "@/components/effects/particle-canvas";
 import { FloatingGears } from "@/components/effects/animated-gear";
-import { HeroScene } from "@/components/effects/hero-scene";
 
 const titleWords = ["Engineering", "Excellence", "Through", "Innovation"];
 
@@ -20,10 +19,6 @@ export function HeroSection() {
       <div className="noise-overlay absolute inset-0" aria-hidden="true" />
       <ParticleCanvas className="opacity-40" particleCount={42} />
       <FloatingGears />
-
-      <div className="pointer-events-none absolute right-[-7rem] top-[48%] h-[390px] w-[390px] -translate-y-1/2 opacity-45 sm:right-[-4rem] sm:h-[520px] sm:w-[520px] sm:opacity-60 lg:right-[1%] lg:h-[620px] lg:w-[620px] lg:opacity-100">
-        <HeroScene />
-      </div>
 
       <div className="container-custom relative z-10 pt-28 pb-24">
         <div className="max-w-3xl">
@@ -86,7 +81,7 @@ export function HeroSection() {
             transition={{ duration: 0.7, delay: 1 }}
             className="mt-14 flex items-center gap-6 sm:gap-9"
           >
-            {[["450+", "Active Members"], ["85+", "Events Hosted"], ["12", "Years Strong"]].map(([value, label], i) => (
+            {[[ "450+", "Active Members" ], [ "85+", "Events Hosted" ], [ "12", "Years Strong" ]].map(([value, label], i) => (
               <div key={label} className="relative">
                 {i > 0 && <span className="absolute -left-4 top-1 h-9 w-px bg-white/15 sm:-left-5" />}
                 <p className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">{value}</p>
