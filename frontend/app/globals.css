@@ -740,3 +740,50 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .typewriter-cursor { animation: none; opacity: 0; }
 }
+
+
+/* Site-wide typewriter text with a finite blinking caret. */
+.asme-text-reveal {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transition: opacity .18s ease;
+}
+.asme-text-reveal.asme-text-visible {
+  opacity: 1;
+  animation: asme-type-in var(--asme-type-duration, 1.4s) steps(var(--asme-type-steps, 32), end) both;
+}
+.asme-text-reveal.asme-text-visible::after {
+  content: "";
+  display: inline-block;
+  width: .065em;
+  height: .88em;
+  margin-left: .1em;
+  vertical-align: -.04em;
+  border-radius: 2px;
+  background: #22c7f5;
+  box-shadow: 0 0 12px rgba(34,199,245,.6);
+  animation: asme-caret-blink .72s step-end 4, asme-caret-hide 0s 2.9s forwards;
+}
+@keyframes asme-type-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes asme-caret-blink {
+  50% { opacity: 0; }
+}
+@keyframes asme-caret-hide {
+  to { opacity: 0; width: 0; margin: 0; }
+}
+.typewriter-cursor {
+  animation: asme-caret-blink .72s step-end 4, asme-caret-hide 0s 2.9s forwards !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asme-text-reveal,
+  .asme-text-reveal.asme-text-visible {
+    opacity: 1;
+    clip-path: none;
+    animation: none;
+  }
+  .asme-text-reveal.asme-text-visible::after { display: none; }
+  .typewriter-cursor { display: none; animation: none !important; }
+}
