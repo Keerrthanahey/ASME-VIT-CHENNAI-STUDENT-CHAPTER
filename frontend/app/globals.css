@@ -266,3 +266,23 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .asme-hero * { animation: none !important; }
 }
+
+
+/* Persistent scroll-linked 3D layer */
+.asme-scroll-story {
+  isolation: isolate;
+}
+.asme-scroll-scene {
+  contain: strict;
+  transform: translateZ(0);
+}
+@media (max-width: 767px) {
+  .asme-scroll-scene {
+    opacity: 0.18;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .asme-scroll-scene {
+    display: none;
+  }
+}
