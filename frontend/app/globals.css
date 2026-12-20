@@ -685,3 +685,31 @@ body {
 .light .asme-hero-vignette {
   background: linear-gradient(90deg, rgba(243,249,255,.18), rgba(243,249,255,0) 72%) !important;
 }
+
+/* Consistent scroll-triggered typography reveal across every route. */
+.asme-text-motion-root .asme-text-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  filter: blur(5px);
+  transition:
+    opacity 720ms cubic-bezier(.2,.72,.2,1),
+    transform 760ms cubic-bezier(.2,.72,.2,1),
+    filter 760ms cubic-bezier(.2,.72,.2,1);
+  transition-delay: var(--asme-text-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+.asme-text-motion-root .asme-text-reveal.asme-text-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .asme-text-motion-root .asme-text-reveal,
+  .asme-text-motion-root .asme-text-reveal.asme-text-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+    animation: none;
+  }
+}
