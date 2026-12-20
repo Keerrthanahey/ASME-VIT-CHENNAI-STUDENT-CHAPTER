@@ -445,7 +445,6 @@ body {
 .light .asme-hero-title { text-shadow: 0 8px 34px rgba(15,40,44,.08); }
 .light .asme-hero p.text-slate-300 { color: #40565b; }
 .light .asme-hero p.text-white { color: #122b30; }
-.light .asme-hero .text-white { color: #122b30; }
 .light .asme-hero .text-slate-400 { color: #62777a; }
 .light .asme-hero-metrics { border-color: rgba(19,67,68,.16); }
 .light .asme-hero-metrics .text-white { color: #17363a; }
@@ -459,7 +458,6 @@ body {
   border-color: rgba(15,55,58,.1);
   box-shadow: 0 18px 50px rgba(26,62,64,.06);
 }
-.light .asme-scroll-story .text-white { color: #122b30; }
 .light .asme-scroll-story .border-white\/10 { border-color: rgba(15,55,58,.12); }
 .light .asme-scroll-story .bg-white\/5 { background: rgba(15,55,58,.035); }
 @media (max-width: 767px) {
