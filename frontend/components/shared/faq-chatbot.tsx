@@ -164,8 +164,8 @@ export function FAQChatbot() {
                   <Bot className="h-5 w-5 text-cyan-300" />
                 </span>
                 <div>
-                  <p className="text-sm font-semibold">ASME Assistant</p>
-                  <p className="text-[11px] text-slate-400">ASME VIT Chennai · FAQ support</p>
+                  <p className="asme-chat-text text-sm font-semibold">ASME Assistant</p>
+                  <p className="asme-chat-text text-[11px] text-slate-400">ASME VIT Chennai · FAQ support</p>
                 </div>
               </div>
               <button type="button" onClick={() => setIsOpen(false)} aria-label="Close chat" className="rounded-lg p-2 text-slate-400 transition hover:bg-white/10 hover:text-white">
@@ -176,7 +176,7 @@ export function FAQChatbot() {
             <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-4" aria-live="polite">
               {messages.map((message) => (
                 <div key={message.id} className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}>
-                  <div className={`max-w-[88%] whitespace-pre-wrap rounded-2xl px-3.5 py-3 text-[13px] leading-relaxed ${message.role === "user" ? "rounded-br-md bg-gradient-to-br from-blue-600 to-cyan-600 text-white" : "rounded-bl-md border border-white/[0.07] bg-white/[0.06] text-slate-200"}`}>
+                  <div className={`asme-chat-message max-w-[88%] whitespace-pre-wrap rounded-2xl px-3.5 py-3 text-[13px] leading-relaxed ${message.role === "user" ? "rounded-br-md bg-gradient-to-br from-blue-600 to-cyan-600 text-white" : "rounded-bl-md border border-white/[0.07] bg-white/[0.06] text-slate-200"}`}>
                     {message.content}
                   </div>
                 </div>
