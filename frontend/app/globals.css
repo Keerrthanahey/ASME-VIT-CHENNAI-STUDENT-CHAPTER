@@ -397,7 +397,7 @@ body {
 .asme-hero-metrics { border-top: 1px solid rgba(255,255,255,.12); width: fit-content; padding-top: 22px; }
 .asme-scroll-cue { color: rgba(204,220,222,.62); }
 .asme-scroll-scene { opacity: .5 !important; mix-blend-mode: screen; }
-.asme-scroll-scene canvas { filter: saturate(.82) contrast(1.08); }
+.asme-scroll-scene canvas { filter: saturate(.82) contrast(1.08); transform: translateX(16vw) scale(1.08); transform-origin: center; }
 .asme-scroll-story > div.relative.z-\[2\] > section:not(.asme-hero) {
   position: relative;
   isolation: isolate;
