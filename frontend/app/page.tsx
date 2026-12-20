@@ -12,7 +12,7 @@ export default function HomePage() {
   return (
     <div className="asme-scroll-story relative isolate">
       <ScrollSceneLoader />
-      <div className="relative z-[2]">
+      <div className="relative z-10">
         <HeroSection />
         <StatisticsSection />
         <AboutSection />
